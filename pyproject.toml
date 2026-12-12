@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pump-life-forecaster"
+version = "0.1.0"
+description = "Pump-fleet remaining useful life from a censoring-aware neural hazard model, scored against a simulator oracle."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "pump-life-forecaster contributors" }]
+dependencies = ["torch>=2.2", "numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+pump-life-forecaster = "pump_life_forecaster.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pump_life_forecaster"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
